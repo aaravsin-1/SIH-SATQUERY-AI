@@ -13,10 +13,10 @@ Rather than relying on brittle, fixed-taxonomy classifiers, SatQuery AI pairs sp
 
 ## 🏛️ System Architecture
 
-`	ext
+```text
                                ┌─────────────────────────────────────────┐
                                │       USER / WEB CLIENT INTERFACE       │
-                               │  (yay-what-s-happening / Nuxt Frontend) │
+                               │   (yay-what-s-happening / React UI)     │
                                └────────────────────┬────────────────────┘
                                                     │ Natural Language Query + GeoTIFFs/PNGs
                                                     ▼
@@ -54,7 +54,7 @@ Rather than relying on brittle, fixed-taxonomy classifiers, SatQuery AI pairs sp
                                │  • Auditable Execution Traces & Metrics │
                                │  • Confidence Scores & Class Labels     │
                                └─────────────────────────────────────────┘
-`
+```
 
 ---
 
@@ -64,13 +64,13 @@ The project is structured as a modular workspace tracking key subsystems as Git 
 
 | Directory | Submodule Remote | Description |
 | :--- | :--- | :--- |
-| **[AGENTFORSIH/](./AGENTFORSIH)** | [aravsin-1/AGENTFORSIH](https://github.com/aaravsin-1/AGENTFORSIH) | **Core Agent & API Server**: LangGraph agent controller, FastAPI endpoints, CLI tool runner, and evaluation suites. |
-| **[yay-what-s-happening/](./yay-what-s-happening)** | [aravsin-1/yay-what-s-happening](https://github.com/aaravsin-1/yay-what-s-happening) | **Web Frontend**: Interactive satellite visualization canvas, dual optical-SAR viewer, bitemporal change slider, and chat console. |
-| **[GeoChat/](./GeoChat)** | [mbzuai-oryx/GeoChat](https://github.com/mbzuai-oryx/GeoChat) | **VLM Foundation**: GeoChat-7B with custom adaptations for modern 	ransformers and multimodal token injection. |
-| **[SatQueryAI_ChangeDetection/](./SatQueryAI_ChangeDetection)** | Local / Core | **BiTemporal Change Detection**: 4-stage pipeline for urban growth, flood damage, and land-use transition analysis. |
-| **[optical_sar_tool/](./optical_sar_tool)** | Local / Core | **Optical-SAR Fusion Engine**: Dual-tower SSL4EO-S12/DeCUR ResNet-50 feature extractors with cross-attention fusion adapter. |
-| **[FINAL_CASES/](./FINAL_CASES)** | Benchmark Suite | **Ground Truth Showcase**: 100% verified out-of-sample test cases across India and Europe with 3-band GeoTIFFs and clear-day satellite ground truth. |
-| **[	est1/](./test1)** | [aravsin-1/sweet-sih-test](https://github.com/aaravsin-1/sweet-sih-test) | Testing and integration sandbox. |
+| **[`AGENTFORSIH/`](./AGENTFORSIH)** | [`aaravsin-1/AGENTFORSIH`](https://github.com/aaravsin-1/AGENTFORSIH) | **Core Agent & API Server**: LangGraph agent controller, FastAPI endpoints, CLI tool runner, and evaluation suites. |
+| **[`yay-what-s-happening/`](./yay-what-s-happening)** | [`aaravsin-1/yay-what-s-happening`](https://github.com/aaravsin-1/yay-what-s-happening) | **Web Frontend**: Interactive satellite visualization canvas, dual optical-SAR viewer, bitemporal change slider, and chat console. |
+| **[`GeoChat/`](./GeoChat)** | [`mbzuai-oryx/GeoChat`](https://github.com/mbzuai-oryx/GeoChat) | **VLM Foundation**: GeoChat-7B with custom adaptations for modern `transformers` and multimodal token injection. |
+| **[`SatQueryAI_ChangeDetection/`](./SatQueryAI_ChangeDetection)** | Local / Core | **BiTemporal Change Detection**: 4-stage pipeline for urban growth, flood damage, and land-use transition analysis. |
+| **[`optical_sar_tool/`](./optical_sar_tool)** | Local / Core | **Optical-SAR Fusion Engine**: Dual-tower SSL4EO-S12/DeCUR ResNet-50 feature extractors with cross-attention fusion adapter. |
+| **[`FINAL_CASES/`](./FINAL_CASES)** | Benchmark Suite | **Ground Truth Showcase**: 100% verified out-of-sample test cases across India and Europe with 3-band GeoTIFFs and clear-day satellite ground truth. |
+| **[`test1/`](./test1)** | [`aaravsin-1/sweet-sih-test`](https://github.com/aaravsin-1/sweet-sih-test) | Testing and integration sandbox. |
 
 ---
 
@@ -83,18 +83,18 @@ The project is structured as a modular workspace tracking key subsystems as Git 
 - **GPU**: NVIDIA RTX GPU with >= 8 GB VRAM (RTX 4080 / 4090 recommended for local VLM inference)
 
 ### 2. Clone Workspace with Submodules
-`ash
+```bash
 git clone --recurse-submodules https://github.com/aaravsin-1/SIH-SATQUERY-AI.git
 cd SIH-SATQUERY-AI
-`
+```
 
 If you already cloned without submodules:
-`ash
+```bash
 git submodule update --init --recursive
-`
+```
 
 ### 3. Backend Setup
-`ash
+```bash
 # Create Python environment
 python -m venv venv
 # On Windows:
@@ -105,21 +105,21 @@ source venv/bin/activate
 # Install core dependencies
 pip install -r requirements.txt
 pip install -r AGENTFORSIH/requirements.txt
-`
+```
 
 ### 4. Launch the Backend Server
-`ash
+```bash
 cd AGENTFORSIH
 python run_server.py --port 8000
-`
+```
 
 ### 5. Launch the Web Frontend
-`ash
+```bash
 cd yay-what-s-happening
 npm install
 npm run dev
-`
-Open http://localhost:5173 (or the configured Vite port) to interact with SatQuery AI in the browser.
+```
+Open `http://localhost:5173` (or the configured Vite port) to interact with SatQuery AI in the browser.
 
 ---
 
@@ -128,13 +128,13 @@ Open http://localhost:5173 (or the configured Vite port) to interact with SatQue
 ### 1. Optical-SAR Cross-Modal Fusion
 - **Problem**: Optical satellites (Sentinel-2, Cartosat) cannot penetrate monsoonal cloud decks, fog, or smoke.
 - **Solution**: Active C-band radar (Sentinel-1 SAR) emits microwave pulses that penetrate clouds unimpeded. SatQuery AI extracts dual-polarization (VV/VH) radar backscatter features via frozen SSL4EO-S12/DeCUR ResNet-50 towers and fuses them with optical tokens to reconstruct ground features under 100% cloud cover.
-- **Interactive Verification**: See [FINAL_CASES/01_OPTICAL_SAR_FUSION](./FINAL_CASES/01_OPTICAL_SAR_FUSION) for 3-way comparisons (Cloudy vs. SAR vs. Sunny Ground Truth).
+- **Interactive Verification**: See [`FINAL_CASES/01_OPTICAL_SAR_FUSION`](./FINAL_CASES/01_OPTICAL_SAR_FUSION) for 3-way comparisons (Cloudy vs. SAR vs. Sunny Ground Truth).
 
 ### 2. Bi-Temporal Change Detection
 - **Architecture**: Siamese feature extraction + Difference Attention Projector trained across the SECOND and CDVQA benchmark datasets.
 - **Capabilities**:
   - Class-invariant change boundary delineation.
-  - Directional transition probability matrices (SatQueryAI_Model_Delivery/data/second_prepared/transition_weights.pt).
+  - Directional transition probability matrices (`SatQueryAI_Model_Delivery/data/second_prepared/transition_weights.pt`).
   - Automated quantitative built-up surface growth and flood damage area calculation.
 
 ### 3. Agentic LangGraph Reasoning
@@ -144,13 +144,13 @@ Open http://localhost:5173 (or the configured Vite port) to interact with SatQue
 
 ---
 
-## 🏆 Benchmark & Evaluation Suite (FINAL_CASES)
+## 🏆 Benchmark & Evaluation Suite (`FINAL_CASES`)
 
-The repository includes a curated set of verified test cases in [FINAL_CASES/](./FINAL_CASES):
-- ** 1_OPTICAL_SAR_FUSION**: Vasai Creek Mumbai, Wicklow Ireland, Brahmaputra Floodplain Assam, and Ponnani Estuary Kerala.
-- **TEST_01_road_vqa**: Road classification, connectivity, and infrastructure verification on raw GeoTIFFs.
-- **TEST_06_bitemporal_change_detection**: Pre/post satellite acquisition change mapping.
-- **TEST_07_cdvqa_class_invariance**: Semantic invariance tests for construction and deforestation.
+The repository includes a curated set of verified test cases in [`FINAL_CASES/`](./FINAL_CASES):
+- **`01_OPTICAL_SAR_FUSION`**: Vasai Creek Mumbai, Wicklow Ireland, Brahmaputra Floodplain Assam, and Ponnani Estuary Kerala.
+- **`TEST_01_road_vqa`**: Road classification, connectivity, and infrastructure verification on raw GeoTIFFs.
+- **`TEST_06_bitemporal_change_detection`**: Pre/post satellite acquisition change mapping.
+- **`TEST_07_cdvqa_class_invariance`**: Semantic invariance tests for construction and deforestation.
 
 ---
 
