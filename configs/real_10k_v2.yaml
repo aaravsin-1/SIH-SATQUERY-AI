@@ -1,0 +1,44 @@
+# Improved training config — v2 with all accuracy improvements
+# Changes from real_2k.yaml:
+#   - 10K patches (vs 1.5K)
+#   - Class-balanced sampling (oversamples rare classes)
+#   - Diverse question templates (8 phrasings)
+#   - Cosine LR with warmup
+#   - Unfrozen SSL4EO layer4 (last ResNet block, 10x lower LR)
+#   - Cross-attention fusion (S1↔S2 bidirectional attention)
+#   - 5000 training steps (vs 2000)
+
+s1_dir: real_data/BigEarthNet-S1
+s2_dir: real_data/BigEarthNet-S2
+train_index_parquet: data_index/train_real.parquet
+norm_stats_path: configs/norm_stats_real.yaml
+decur_checkpoint_path: ./checkpoints/rn50_ssl4eo-s12_joint_decur_ep100.pth
+geochat_repo: MBZUAI/geochat-7B
+load_in_4bit: true
+sar_already_db: false
+
+# Training hyperparams
+batch_size: 1
+grad_accum_steps: 8
+num_workers: 0
+lr: 2.0e-4
+max_steps: 5000
+max_seq_len: 512
+save_every_steps: 1000
+log_every_steps: 50
+
+# LoRA config
+lora_r: 64
+lora_alpha: 16
+lora_dropout: 0.05
+modality_dropout_p: 0.15
+
+# ── NEW v2 improvements ──
+class_balanced_sampling: true    # oversample rare classes
+diverse_questions: true          # 8 varied question phrasings
+cosine_lr: true                  # cosine warmup+decay schedule
+warmup_steps: 200               # warmup for cosine schedule
+unfreeze_layer4: true            # train last ResNet block (10x lower LR)
+use_cross_attention: true        # S1↔S2 bidirectional cross-attention
+
+output_dir: ./runs/real_v2

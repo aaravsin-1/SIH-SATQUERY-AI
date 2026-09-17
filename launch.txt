@@ -1,0 +1,71 @@
+================================================================================
+                    SATQUERY AI — SERVICE LAUNCH COMMANDS
+================================================================================
+
+This document contains all exact commands to launch SatQuery AI services.
+Run these in separate terminal (PowerShell / Command Prompt) windows.
+
+--------------------------------------------------------------------------------
+1. BACKEND API & AGENT ROUTER (Port 8000)
+--------------------------------------------------------------------------------
+• Directory : E:\SIH\AGENTFORSIH
+• Role      : FastAPI backend, LangGraph Agent Router, CLI orchestration,
+              Deep Learning specialist pipelines (DeCUR Dual-Tower & Change Detection).
+• Endpoint  : http://127.0.0.1:8000
+• Health    : http://127.0.0.1:8000/api/health
+
+[PowerShell / CMD]
+cd E:\SIH\AGENTFORSIH
+python run_server.py
+
+(Alternative direct uvicorn command)
+python -m uvicorn backend.server:app --host 127.0.0.1 --port 8000
+
+--------------------------------------------------------------------------------
+2. FRONTEND USER INTERFACE (Port 8080)
+--------------------------------------------------------------------------------
+• Directory : E:\SIH\yay-what-s-happening
+• Role      : React + Vite Interactive Mission Intelligence UI, Preset Scenarios,
+              Multi-Layer Geospatial Map, Live CLI Intel Stream.
+• URL       : http://localhost:8080
+
+[PowerShell / CMD]
+cd E:\SIH\yay-what-s-happening
+npm run dev
+
+--------------------------------------------------------------------------------
+3. CLOUDFLARE PUBLIC TUNNEL (Remote Access)
+--------------------------------------------------------------------------------
+• Role      : Exposes the local backend (127.0.0.1:8000) to the public internet
+              for Netlify / remote frontend deployment.
+• Hostname  : https://sih.aaravsinghal.tech
+
+[Option A: Named Production Tunnel with config (Recommended)]
+cloudflared tunnel --config "E:\SIH\cloudflared-sih.yml" run sih-backend
+
+[Option B: Instant Quick Tunnel (Ad-hoc testing)]
+cloudflared tunnel --url http://127.0.0.1:8000
+
+--------------------------------------------------------------------------------
+4. (OPTIONAL) GEOCHAT-7B STANDALONE GPU MODEL SERVER (Port 8002)
+--------------------------------------------------------------------------------
+• Directory : E:\SIH\optical_sar_tool
+• Role      : Standalone GeoChat-7B vision-language server (if using external server mode).
+• Endpoint  : http://127.0.0.1:8002/api/model/health
+
+[PowerShell / CMD]
+cd E:\SIH\optical_sar_tool
+.\geochat-env\Scripts\python app.py --port 8002
+
+--------------------------------------------------------------------------------
+QUICK START SUMMARY (Open 3 Terminals)
+--------------------------------------------------------------------------------
+Terminal 1 (Backend):
+cd E:\SIH\AGENTFORSIH ; python run_server.py
+
+Terminal 2 (Frontend):
+cd E:\SIH\yay-what-s-happening ; npm run dev
+
+Terminal 3 (Tunnel):
+cloudflared tunnel --config "E:\SIH\cloudflared-sih.yml" run sih-backend
+================================================================================

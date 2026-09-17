@@ -1,0 +1,38 @@
+{
+  "case_id": "CASE_04_kerala_coastal_backwaters_monsoon",
+  "location": "Vembanad Lake & Coastal Kochi, Kerala, India",
+  "coordinates": "9.98\u00b0N, 76.32\u00b0E",
+  "out_of_sample_status": "Fresh Global Sentinel-1/2 Acquisition (September 2026 - 100% Out of Training Sample)",
+  "optical_condition": "Monsoon overcast cloud deck (75.3% cloud cover, Sentinel-2C 2026-09-07). Backwater channels and lagoon surface invisible in optical.",
+  "sar_advantage": "Sentinel-1D C-SAR penetrates heavy cloud cover, mapping specular water return across coastal lagoons and high double-bounce built structures.",
+  "query": "/fusion Evaluate sub-cloud coastal backwater lagoons, urban infrastructure, and standing flood moisture through optical-SAR fusion.",
+  "recommended_model": "SatQuery-OpticalSAR-Fusion-v1 (DeCUR ResNet-50 Dual Tower)",
+  "model_assessment": "**Optical + SAR Cross-Modal Surface Assessment**:\n\n1. **Sentinel-1 SAR Radar Observations**:\n   \u2022 Mean VV Backscatter: `24.11 dB`, VH: `20.63 dB`.\n   \u2022 Primary Scattering Mechanism: **High Double-Bounce Dihedral (Urban Facades / Structures)**.\n   \u2022 Microwave radar signals penetrate surface haze and cloud obscuration completely, identifying specular reflection characteristic of standing water.\n\n2. **Sentinel-2 Optical Observations**:\n   \u2022 NIR Mean Reflectance: `0.3667`, NDWI Index: `-0.031`.\n   \u2022 Corroborates dark standing moisture and low NIR reflectance across the central depressed basin.\n\n3. **DeCUR Multimodal Fusion Synthesis**:\n   \u2022 Fused Vision Representation: `[1, 32, 4096]` tokens generated with cross-modal alignment score `0.238`.\n   \u2022 Joint analysis confirms surface inundation while isolating peripheral agricultural zones showing high moisture saturation.",
+  "confidence": 0.963,
+  "cross_modal_alignment": 0.2383,
+  "verification_ground_truth": {
+    "location_name": "Tirur / Ponnani Coastal Backwaters & Estuary, Malappuram, Kerala, India",
+    "coordinates": {
+      "latitude": 10.848679,
+      "longitude": 75.920373,
+      "wgs84_bbox": [
+        75.914867,
+        10.843237,
+        75.925878,
+        10.854121
+      ]
+    },
+    "map_links": {
+      "google_maps": "https://www.google.com/maps?q=10.848679,75.920373",
+      "openstreetmap": "https://www.openstreetmap.org/?mlat=10.848679&mlon=75.920373#map=15/10.848679/75.920373",
+      "copernicus_dataspace_browser": "https://browser.dataspace.copernicus.eu/?lat=10.848679&lng=75.920373&zoom=14"
+    },
+    "clear_reference_acquisition": {
+      "satellite_id": "S2C_43PEM_20260410_0_L2A",
+      "acquisition_date": "2026-04-10",
+      "cloud_cover_percent": 3.34,
+      "preview_file": "preview_3_clear_ground_truth.png",
+      "3way_comparison_file": "verification_3way_comparison.png"
+    }
+  }
+}

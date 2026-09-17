@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SatQuery AI — PS26167</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0a0e1a; color: #e0e6ed; min-height: 100vh; }
+
+  .header { background: linear-gradient(135deg, #1a1f36 0%, #0d1225 100%); border-bottom: 1px solid #2a3050; padding: 20px 40px; display: flex; align-items: center; gap: 16px; }
+  .header h1 { font-size: 24px; font-weight: 700; background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .header .tag { background: #1e3a5f; color: #60a5fa; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+  .tab { padding: 12px 24px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s; border: 1px solid #2a3050; background: #12172a; }
+  .tab:hover { background: #1a2040; }
+  .tab.active { background: #1e3a5f; border-color: #3b82f6; color: #60a5fa; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card { background: #12172a; border: 1px solid #2a3050; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .card h3 { color: #60a5fa; margin-bottom: 16px; font-size: 18px; }
+  .card p.desc { color: #8892a6; font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: #8892a6; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .file-input { width: 100%; padding: 12px; background: #0d1225; border: 1px dashed #3b4a6b; border-radius: 8px; color: #e0e6ed; cursor: pointer; font-size: 14px; }
+  .file-input:hover { border-color: #60a5fa; }
+
+  input[type="text"], textarea, select { width: 100%; padding: 12px; background: #0d1225; border: 1px solid #2a3050; border-radius: 8px; color: #e0e6ed; font-size: 14px; font-family: inherit; }
+  input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-color: #3b82f6; }
+  textarea { resize: vertical; min-height: 60px; }
+  select { cursor: pointer; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 768px) { .row { grid-template-columns: 1fr; } }
+
+  .btn { padding: 12px 32px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .btn-primary { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(59,130,246,0.3); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .result-box { margin-top: 20px; padding: 20px; background: #0d1225; border: 1px solid #2a3050; border-radius: 10px; display: none; }
+  .result-box.show { display: block; }
+  .result-box .branch-tag { display: inline-block; background: #1e3a5f; color: #60a5fa; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+  .result-box .answer { font-size: 15px; line-height: 1.7; white-space: pre-wrap; color: #c8d1dc; }
+
+  .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid #3b82f6; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px; vertical-align: middle; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .preset-queries { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .preset { padding: 5px 12px; background: #1a2040; border: 1px solid #2a3050; border-radius: 20px; font-size: 12px; color: #8892a6; cursor: pointer; transition: all 0.15s; }
+  .preset:hover { background: #1e3a5f; color: #60a5fa; border-color: #3b82f6; }
+
+  .patch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; max-height: 200px; overflow-y: auto; margin-top: 8px; }
+  .patch-item { padding: 8px 12px; background: #0d1225; border: 1px solid #2a3050; border-radius: 6px; font-size: 13px; font-family: monospace; cursor: pointer; transition: all 0.15s; }
+  .patch-item:hover { background: #1e3a5f; border-color: #3b82f6; color: #60a5fa; }
+  .patch-item.selected { background: #1e3a5f; border-color: #3b82f6; color: #60a5fa; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🛰️ SatQuery AI</h1>
+  <span class="tag">PS26167 — SIH 2024</span>
+</div>
+
+<div class="container">
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('b1')">Branch 1: S1+S2 → LULC</div>
+    <div class="tab" onclick="switchTab('b2')">Branch 2: S2 → VQA</div>
+    <div class="tab" onclick="switchTab('b2patch')">Branch 2: Patch Explorer</div>
+  </div>
+
+  <!-- Branch 1 -->
+  <div id="panel-b1" class="panel active">
+    <div class="card">
+      <h3>🌍 Joint SAR + Optical Analysis</h3>
+      <p class="desc">Upload Sentinel-1 (SAR) and Sentinel-2 (optical) GeoTIFF patches for land use/land cover analysis using the jointly-trained GeoChat model.</p>
+      <div class="row">
+        <div class="form-group">
+          <label>Sentinel-2 (Optical) GeoTIFF</label>
+          <input type="file" id="b1-s2" class="file-input" accept=".tif,.tiff">
+        </div>
+        <div class="form-group">
+          <label>Sentinel-1 (SAR) GeoTIFF</label>
+          <input type="file" id="b1-s1" class="file-input" accept=".tif,.tiff">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Query</label>
+        <textarea id="b1-query">Describe the land use and land cover in this satellite image.</textarea>
+        <div class="preset-queries">
+          <span class="preset" onclick="setQuery('b1', 'Describe the land use and land cover in this satellite image.')">LULC Description</span>
+          <span class="preset" onclick="setQuery('b1', 'What types of vegetation are present?')">Vegetation</span>
+          <span class="preset" onclick="setQuery('b1', 'Is there any urban area visible in this image?')">Urban Detection</span>
+          <span class="preset" onclick="setQuery('b1', 'Identify and describe water bodies in this image.')">Water Bodies</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="b1-btn" onclick="runBranch1()">Analyze</button>
+      <div id="b1-result" class="result-box"></div>
+    </div>
+  </div>
+
+  <!-- Branch 2: File Upload -->
+  <div id="panel-b2" class="panel">
+    <div class="card">
+      <h3>🔭 Optical-Only VQA & Captioning</h3>
+      <p class="desc">Upload a Sentinel-2 optical GeoTIFF for visual question answering, captioning, MCQ, or bounding box prediction — no SAR needed.</p>
+      <div class="form-group">
+        <label>Sentinel-2 (Optical) GeoTIFF</label>
+        <input type="file" id="b2-s2" class="file-input" accept=".tif,.tiff">
+      </div>
+      <div class="form-group">
+        <label>Query</label>
+        <textarea id="b2-query">Explain the content of the image, highlighting the location, seasonal context, and land cover distribution.</textarea>
+        <div class="preset-queries">
+          <span class="preset" onclick="setQuery('b2', 'Explain the content of the image, highlighting the location, seasonal context, and land cover distribution.')">Full Caption</span>
+          <span class="preset" onclick="setQuery('b2', 'Is any portion of the image covered by coniferous forest?')">Binary VQA</span>
+          <span class="preset" onclick="setQuery('b2', 'Select the country shown in the satellite image: a) Germany, b) Finland, c) Ireland, d) Portugal')">MCQ</span>
+          <span class="preset" onclick="setQuery('b2', 'Where can the largest continuous area of forest be found?')">Bounding Box</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="b2-btn" onclick="runBranch2()">Analyze</button>
+      <div id="b2-result" class="result-box"></div>
+    </div>
+  </div>
+
+  <!-- Branch 2: Patch Explorer -->
+  <div id="panel-b2patch" class="panel">
+    <div class="card">
+      <h3>📦 BigEarthNet Patch Explorer</h3>
+      <p class="desc">Select a local BigEarthNet S2 patch by ID and run Branch 2 queries directly — no upload needed.</p>
+      <div class="form-group">
+        <label>Patch ID (or select from list below)</label>
+        <input type="text" id="b2p-patch" placeholder="e.g. S2B_MSIL1C_20170906T..." onchange="previewTypedPatch(this.value)" onkeydown="if(event.key==='Enter'){previewTypedPatch(this.value)}">
+      </div>
+      <div class="form-group">
+        <label>Available Patches</label>
+        <div id="patch-grid" class="patch-grid"><em style="color:#555">Loading...</em></div>
+      </div>
+      <div id="patch-preview" style="display:none; margin-bottom:16px; text-align:center;">
+        <img id="patch-img" style="width:240px; height:240px; image-rendering:pixelated; border-radius:8px; border:1px solid #2a3050;" />
+        <div id="patch-label" style="color:#8892a6; font-size:13px; margin-top:6px; font-family:monospace;"></div>
+      </div>
+      <div class="form-group">
+        <label>Query</label>
+        <textarea id="b2p-query">Explain the content of the image, highlighting the location, seasonal context, and land cover distribution.</textarea>
+        <div class="preset-queries">
+          <span class="preset" onclick="setQuery('b2p', 'Explain the content of the image, highlighting the location, seasonal context, and land cover distribution.')">Full Caption</span>
+          <span class="preset" onclick="setQuery('b2p', 'Is any portion of the image covered by mixed forest?')">Binary VQA</span>
+          <span class="preset" onclick="setQuery('b2p', 'What types of land cover are present in this image?')">Land Cover</span>
+          <span class="preset" onclick="setQuery('b2p', 'Where can the largest continuous vegetated area be found?')">Bounding Box</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="b2p-btn" onclick="runBranch2Patch()">Analyze</button>
+      <div id="b2p-result" class="result-box"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    t.classList.toggle('active', ['b1','b2','b2patch'][i] === id);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+function setQuery(prefix, text) {
+  document.getElementById(prefix + '-query').value = text;
+}
+
+function showLoading(btnId, resultId) {
+  const btn = document.getElementById(btnId);
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Analyzing...';
+  const r = document.getElementById(resultId);
+  r.classList.add('show');
+  r.innerHTML = '<span class="spinner"></span> Processing image through DeCUR towers + GeoChat... (first run loads model ~30s)';
+}
+
+function showResult(btnId, resultId, data, btnText) {
+  const btn = document.getElementById(btnId);
+  btn.disabled = false;
+  btn.textContent = btnText || 'Analyze';
+  const r = document.getElementById(resultId);
+  r.classList.add('show');
+  if (data.error) {
+    r.innerHTML = '<div style="color:#f87171">Error: ' + data.error + '</div>';
+  } else {
+    let metaHtml = '';
+    if (data.metadata_summary) {
+      metaHtml = '<div style="background:#0f1a2e;border:1px solid #1e3a5f;border-radius:8px;padding:14px;margin:12px 0;font-size:14px;line-height:1.8">' +
+        data.metadata_summary.replace(/\*\*(.*?)\*\*/g, '<strong style="color:#60a5fa">$1</strong>').replace(/\n/g, '<br>') +
+        '</div>';
+    }
+    r.innerHTML = '<span class="branch-tag">' + data.branch + '</span>' +
+      (data.patch_id ? '<span class="branch-tag" style="margin-left:6px">' + data.patch_id + '</span>' : '') +
+      metaHtml +
+      '<div style="margin-top:8px;font-size:13px;color:#60a5fa;font-weight:600;text-transform:uppercase;letter-spacing:0.5px">🤖 Model Analysis</div>' +
+      '<div class="answer">' + data.answer + '</div>';
+  }
+}
+
+async function runBranch1() {
+  const s2 = document.getElementById('b1-s2').files[0];
+  const s1 = document.getElementById('b1-s1').files[0];
+  if (!s2 || !s1) { alert('Upload both S2 and S1 files'); return; }
+
+  showLoading('b1-btn', 'b1-result');
+  const fd = new FormData();
+  fd.append('s2_file', s2);
+  fd.append('s1_file', s1);
+  fd.append('query', document.getElementById('b1-query').value);
+
+  try {
+    const res = await fetch('/api/branch1', { method: 'POST', body: fd });
+    const data = await res.json();
+    showResult('b1-btn', 'b1-result', data);
+  } catch(e) {
+    showResult('b1-btn', 'b1-result', { error: e.message });
+  }
+}
+
+async function runBranch2() {
+  const s2 = document.getElementById('b2-s2').files[0];
+  if (!s2) { alert('Upload an S2 file'); return; }
+
+  showLoading('b2-btn', 'b2-result');
+  const fd = new FormData();
+  fd.append('s2_file', s2);
+  fd.append('query', document.getElementById('b2-query').value);
+
+  try {
+    const res = await fetch('/api/branch2', { method: 'POST', body: fd });
+    const data = await res.json();
+    showResult('b2-btn', 'b2-result', data);
+  } catch(e) {
+    showResult('b2-btn', 'b2-result', { error: e.message });
+  }
+}
+
+async function runBranch2Patch() {
+  const patch = document.getElementById('b2p-patch').value.trim();
+  if (!patch) { alert('Enter or select a patch ID'); return; }
+
+  showLoading('b2p-btn', 'b2p-result');
+  const fd = new FormData();
+  fd.append('patch_id', patch);
+  fd.append('query', document.getElementById('b2p-query').value);
+
+  try {
+    const res = await fetch('/api/branch2_patch', { method: 'POST', body: fd });
+    const data = await res.json();
+    showResult('b2p-btn', 'b2p-result', data);
+  } catch(e) {
+    showResult('b2p-btn', 'b2p-result', { error: e.message });
+  }
+}
+
+// Load patches on page load
+async function loadPatches() {
+  try {
+    const res = await fetch('/api/patches');
+    const data = await res.json();
+    const grid = document.getElementById('patch-grid');
+    if (data.patches.length === 0) {
+      grid.innerHTML = '<em style="color:#555">No patches found in real_data/BigEarthNet-S2/</em>';
+      return;
+    }
+    grid.innerHTML = data.patches.map(p =>
+      '<div class="patch-item" onclick="selectPatch(this, \'' + p + '\')">' + p.substring(0, 40) + '...</div>'
+    ).join('');
+    if (data.total > 100) {
+      grid.innerHTML += '<div style="color:#555;padding:8px;font-size:12px">...and ' + (data.total - 100) + ' more</div>';
+    }
+  } catch(e) {
+    document.getElementById('patch-grid').innerHTML = '<em style="color:#555">Could not load patches</em>';
+  }
+}
+
+function selectPatch(el, id) {
+  document.querySelectorAll('.patch-item').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('b2p-patch').value = id;
+  // Show RGB preview
+  const preview = document.getElementById('patch-preview');
+  const img = document.getElementById('patch-img');
+  const label = document.getElementById('patch-label');
+  preview.style.display = 'block';
+  img.src = '/api/patch_preview/' + id;
+  label.textContent = id;
+}
+
+function previewTypedPatch(id) {
+  id = id.trim();
+  if (!id) return;
+  const preview = document.getElementById('patch-preview');
+  const img = document.getElementById('patch-img');
+  const label = document.getElementById('patch-label');
+  preview.style.display = 'block';
+  img.src = '/api/patch_preview/' + id;
+  label.textContent = id;
+}
+
+loadPatches();
+</script>
+</body>
+</html>

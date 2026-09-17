@@ -1,0 +1,34 @@
+# Core
+torch>=2.1.0
+torchvision>=0.16.0
+numpy<2.0
+pillow
+rasterio          # GeoTIFF/TIFF I/O for S1/S2 patches
+tifffile
+
+# GeoChat / LLaVA stack
+transformers==4.36.2
+tokenizers>=0.15.0
+accelerate>=0.26.0
+peft>=0.7.1,<0.9   # LoRA — peft >=0.9 requires transformers >=4.38 (EncoderDecoderCache)
+bitsandbytes>=0.41.3   # 4-bit / 8-bit quantization (QLoRA)
+sentencepiece
+einops
+einops-exts
+timm==0.6.13        # CLIP ViT / GeoChat vision tower deps
+
+# Data
+datasets>=2.16.0    # HF datasets for BigEarthNet.txt (parquet, streaming)
+pandas
+pyarrow
+huggingface_hub
+
+# Training utils
+wandb               # optional experiment tracking, set WANDB_MODE=disabled to skip
+tqdm
+pyyaml
+
+# BigEarthNet v2.0 official metadata/label tooling (optional, only needed if
+# cross-checking against the official 19-class label set instead of relying
+# purely on BigEarthNet.txt supervision)
+# configilm

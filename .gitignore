@@ -1,0 +1,99 @@
+# ==============================================================================
+# SIH Project Master .gitignore
+# Excludes heavy raw datasets, multi-gigabyte training archives, optimizer states,
+# virtual environments, and binary checkpoints (>100MB) to ensure the workspace
+# remains lightweight, fast, and GitHub-push compliant.
+# ==============================================================================
+
+# --- Archives, Wheels & Downloaded Bundles ---
+*.tar
+*.tar.gz
+*.tgz
+*.zst
+*.whl
+*.zip
+*.7z
+*.rar
+bigearthnet_part_*
+jarvis.tar
+bigearthnet_data.tar
+jarvis_code.tar
+torch-*.whl
+
+# --- Virtual Environments & Dependencies ---
+*env/
+.venv/
+env/
+venv/
+ENV/
+geochat-env/
+**/node_modules/
+**/.output/
+**/.nuxt/
+**/.next/
+**/.cache/
+
+# --- Python Bytecode & Runtime Artifacts ---
+**/__pycache__/
+*.py[cod]
+*.class
+*.so
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Training Runs, Logs & Optimizer States ---
+runs/
+optical_sar_tool/runs/
+**/runs/
+**/optimizer.pt
+wandb/
+tensorboard/
+*.log
+
+# --- Heavy Raw Image Datasets ---
+SECOND/
+real_data/
+optical_sar_tool/real_data/
+optical_sar_tool/downloads/
+optical_sar_tool/sample_data/
+scratch/test_download/
+scratch/test_conv.tif
+
+# --- Heavy Model Weights & Checkpoints (>100MB) ---
+*.pth
+*.safetensors
+*.bin
+*.onnx
+*.ckpt
+*.pt
+checkpoints/
+rn50_ssl4eo-s12_joint_decur_ep100/
+SatQueryAI_Model_Delivery/checkpoints/
+optical_sar_tool/checkpoints/
+
+# --- Whitelist Critical Metadata, Weights & Benchmark Inputs ---
+!SatQueryAI_Model_Delivery/data/second_prepared/transition_weights.pt
+!FINAL_CASES/**
+!data_index/*.parquet
+!jarvis_code/data_index/*.parquet
+!optical_sar_tool/data_index/*.parquet
+
+# --- Duplicate Nested Repositories (GeoChat tracked at root) ---
+optical_sar_tool/GeoChat/
+
+# --- Operating System & Editor Files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

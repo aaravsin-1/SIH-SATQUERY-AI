@@ -1,0 +1,67 @@
+{
+  "example_id": "example_10",
+  "title": "Water Invariance Negative Control (Scene B)",
+  "biome": "Benchmark Scene B",
+  "query": "Have the areas of water decreased?",
+  "inputs": [
+    {
+      "file": "input_1_test_sceneB_before.tif",
+      "size_bytes": 787304,
+      "exists": true,
+      "crs": "None",
+      "count": 3,
+      "width": 512,
+      "height": 512,
+      "res": [
+        1.0,
+        1.0
+      ],
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "bounds": [
+        0.0,
+        512.0,
+        512.0,
+        0.0
+      ],
+      "role": "T1 Baseline"
+    },
+    {
+      "file": "input_2_test_sceneB_after.tif",
+      "size_bytes": 787304,
+      "exists": true,
+      "crs": "None",
+      "count": 3,
+      "width": 512,
+      "height": 512,
+      "res": [
+        1.0,
+        1.0
+      ],
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "bounds": [
+        0.0,
+        512.0,
+        512.0,
+        0.0
+      ],
+      "role": "T2 Post-Event"
+    }
+  ],
+  "previews": [
+    "preview_1_test_sceneB_before.png",
+    "preview_2_test_sceneB_after.png"
+  ],
+  "visual_evidence": "output_change_overlay.png",
+  "confidence": 0.82,
+  "latency_ms": 319.0,
+  "output_text": "**Multitemporal Change Evaluation**:\nThe built-up structural surface has **increased significantly** between Epoch 1 and Epoch 2.\n\nKey Neural Observations:\n\u2022 Neural Change Probability: Peak confidence `0.4529`, Mean `0.1000`.\n\u2022 Detected Change Area: `25.0%` of the spatial patch grid shows multitemporal variation.\n\u2022 Primary Transition: **Vegetation Clearing & Earthwork Activity** localized around `[0.86, 0.86, 1.0, 1.0]`.\n\u2022 Natural Cover: Baseline hydrological features and invariant residential sectors remained stable across epochs.",
+  "regions_detected": 0
+}

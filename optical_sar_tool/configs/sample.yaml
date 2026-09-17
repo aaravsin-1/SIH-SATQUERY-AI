@@ -1,0 +1,32 @@
+# Minimal config for pipeline validation with synthetic data.
+# Uses the output of scripts/download_sample_patches.py.
+
+# --- data paths ---
+s1_dir: "./sample_data/BigEarthNet-S1"
+s2_dir: "./sample_data/BigEarthNet-S2"
+train_index_parquet: "./data_index/train_index.parquet"
+norm_stats_path: "./configs/norm_stats.yaml"
+sar_already_db: false
+
+# --- checkpoints ---
+decur_checkpoint_path: "./checkpoints/rn50_ssl4eo-s12_joint_decur_ep100.pth"
+geochat_repo: "MBZUAI/geochat-7B"
+
+# --- model / LoRA ---
+lora_r: 64
+lora_alpha: 16
+lora_dropout: 0.05
+modality_dropout_p: 0.15
+load_in_4bit: true
+
+# --- training (reduced for validation) ---
+batch_size: 1
+grad_accum_steps: 2
+lr: 0.0002
+max_steps: 20          # just enough to verify the pipeline works
+max_seq_len: 256
+num_workers: 0          # 0 = main process only, avoids multiprocessing issues on Windows
+log_every_steps: 5
+save_every_steps: 10
+output_dir: "./runs/sample_validation"
+prompt_template: "USER: <image>\n{question} ASSISTANT: {answer}"

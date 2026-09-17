@@ -1,0 +1,41 @@
+{
+  "example_id": "example_02",
+  "title": "Delhi Transportation Axis (B02 Blue)",
+  "biome": "Delhi Transportation Sector",
+  "query": "Analyze transportation infrastructure and arterial road alignment.",
+  "inputs": [
+    {
+      "file": "input_1_india_delhi_patch_rgb.tif",
+      "size_bytes": 47404,
+      "exists": true,
+      "crs": "EPSG:32643",
+      "count": 3,
+      "width": 120,
+      "height": 120,
+      "res": [
+        1.0,
+        1.0
+      ],
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "bounds": [
+        0.0,
+        0.0,
+        120.0,
+        120.0
+      ],
+      "role": "Sentinel-2 True Color RGB (Road Network)"
+    }
+  ],
+  "previews": [
+    "preview_1_india_delhi_patch_B02.png"
+  ],
+  "visual_evidence": "output_grounding_overlay.png",
+  "confidence": 0.954,
+  "latency_ms": 43.3,
+  "output_text": "**Remote Sensing Land-Cover Characterization (Delhi Sector)**:\nThe image displays a rural-suburban transportation landscape in the Delhi National Capital Region:\n\n1. **Primary Transportation Corridor**: An asphalt highway diagonally bisects the scene from north-east to south-west `[0.10, 0.40, 0.88, 0.60]`.\n2. **Agricultural Parcels & Arable Land**: Cultivated field plots and soil boundaries occupying the northern and western flanks `[0.05, 0.05, 0.95, 0.38]`.\n3. **Roadside Rural Settlement**: Low-density built-up structures clustered along the transportation margin `[0.35, 0.55, 0.75, 0.85]`.\n\n*(Note: Zero surface water bodies or reservoirs are detected in this agricultural sector.)*",
+  "regions_detected": 3
+}

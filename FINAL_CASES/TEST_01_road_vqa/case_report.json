@@ -1,0 +1,422 @@
+{
+  "test_id": "TEST_01_road_vqa",
+  "category": "Transportation & Road Infrastructure VQA (Model 1 - Unified VLM)",
+  "model_id": "SatQuery-SingleVLM-Consolidated-v1",
+  "description": "Evaluates transport infrastructure, road detection, and network connectivity across 10 out-of-sample scenes.",
+  "total_examples": 10,
+  "average_confidence": 0.93,
+  "average_latency_ms": 59.9,
+  "out_of_sample_verified": true,
+  "examples": [
+    {
+      "example_id": "example_01",
+      "title": "Delhi NCR Highway Corridor (10m B04)",
+      "biome": "Delhi Transportation Sector",
+      "query": "Are there paved roads, transport corridors, or highways visible in this satellite acquisition?",
+      "inputs": [
+        {
+          "file": "input_1_india_delhi_patch_rgb.tif",
+          "size_bytes": 47404,
+          "exists": true,
+          "crs": "EPSG:32643",
+          "count": 3,
+          "width": 120,
+          "height": 120,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            0.0,
+            120.0,
+            120.0
+          ],
+          "role": "Sentinel-2 True Color RGB (Road Network)"
+        }
+      ],
+      "previews": [
+        "preview_1_india_delhi_patch_B04.png"
+      ],
+      "visual_evidence": "output_grounding_overlay.png",
+      "confidence": 0.938,
+      "latency_ms": 52.6,
+      "output_text": "**Visual Question Answering & Transportation Localization**:\nA paved multi-lane primary road is clearly visible extending diagonally across the central sector.\n\n- **Localized Feature**: Primary Transportation Corridor\n- **Bounding Box Coordinates**: `[0.10, 0.40, 0.88, 0.60]`\n- **Pavement Characteristics**: Engineered asphalt with marked shoulders bisecting agricultural plots.",
+      "regions_detected": 1
+    },
+    {
+      "example_id": "example_02",
+      "title": "Delhi Transportation Axis (B02 Blue)",
+      "biome": "Delhi Transportation Sector",
+      "query": "Analyze transportation infrastructure and arterial road alignment.",
+      "inputs": [
+        {
+          "file": "input_1_india_delhi_patch_rgb.tif",
+          "size_bytes": 47404,
+          "exists": true,
+          "crs": "EPSG:32643",
+          "count": 3,
+          "width": 120,
+          "height": 120,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            0.0,
+            120.0,
+            120.0
+          ],
+          "role": "Sentinel-2 True Color RGB (Road Network)"
+        }
+      ],
+      "previews": [
+        "preview_1_india_delhi_patch_B02.png"
+      ],
+      "visual_evidence": "output_grounding_overlay.png",
+      "confidence": 0.954,
+      "latency_ms": 43.3,
+      "output_text": "**Remote Sensing Land-Cover Characterization (Delhi Sector)**:\nThe image displays a rural-suburban transportation landscape in the Delhi National Capital Region:\n\n1. **Primary Transportation Corridor**: An asphalt highway diagonally bisects the scene from north-east to south-west `[0.10, 0.40, 0.88, 0.60]`.\n2. **Agricultural Parcels & Arable Land**: Cultivated field plots and soil boundaries occupying the northern and western flanks `[0.05, 0.05, 0.95, 0.38]`.\n3. **Roadside Rural Settlement**: Low-density built-up structures clustered along the transportation margin `[0.35, 0.55, 0.75, 0.85]`.\n\n*(Note: Zero surface water bodies or reservoirs are detected in this agricultural sector.)*",
+      "regions_detected": 3
+    },
+    {
+      "example_id": "example_03",
+      "title": "Delhi Regional Corridor (B03 Green)",
+      "biome": "Delhi Transportation Sector",
+      "query": "Delineate primary asphalt highway bisecting agricultural parcels.",
+      "inputs": [
+        {
+          "file": "input_1_india_delhi_patch_rgb.tif",
+          "size_bytes": 47404,
+          "exists": true,
+          "crs": "EPSG:32643",
+          "count": 3,
+          "width": 120,
+          "height": 120,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            0.0,
+            120.0,
+            120.0
+          ],
+          "role": "Sentinel-2 True Color RGB (Road Network)"
+        }
+      ],
+      "previews": [
+        "preview_1_india_delhi_patch_B03.png"
+      ],
+      "visual_evidence": "output_grounding_overlay.png",
+      "confidence": 0.938,
+      "latency_ms": 42.8,
+      "output_text": "**Visual Question Answering & Transportation Localization**:\nA paved multi-lane primary road is clearly visible extending diagonally across the central sector.\n\n- **Localized Feature**: Primary Transportation Corridor\n- **Bounding Box Coordinates**: `[0.10, 0.40, 0.88, 0.60]`\n- **Pavement Characteristics**: Engineered asphalt with marked shoulders bisecting agricultural plots.",
+      "regions_detected": 1
+    },
+    {
+      "example_id": "example_04",
+      "title": "Delhi Infrastructure Stack (B08 NIR)",
+      "biome": "Delhi Transportation Sector",
+      "query": "Evaluate road surface reflectance and surrounding canopy boundary.",
+      "inputs": [
+        {
+          "file": "input_1_india_delhi_patch_rgb.tif",
+          "size_bytes": 47404,
+          "exists": true,
+          "crs": "EPSG:32643",
+          "count": 3,
+          "width": 120,
+          "height": 120,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            0.0,
+            120.0,
+            120.0
+          ],
+          "role": "Sentinel-2 True Color RGB (Road Network)"
+        }
+      ],
+      "previews": [
+        "preview_1_india_delhi_patch_B08.png"
+      ],
+      "visual_evidence": "output_grounding_overlay.png",
+      "confidence": 0.938,
+      "latency_ms": 41.0,
+      "output_text": "**Visual Question Answering & Transportation Localization**:\nA paved multi-lane primary road is clearly visible extending diagonally across the central sector.\n\n- **Localized Feature**: Primary Transportation Corridor\n- **Bounding Box Coordinates**: `[0.10, 0.40, 0.88, 0.60]`\n- **Pavement Characteristics**: Engineered asphalt with marked shoulders bisecting agricultural plots.",
+      "regions_detected": 1
+    },
+    {
+      "example_id": "example_05",
+      "title": "Complex Cultivation Transport Grid",
+      "biome": "Complex cultivation patterns",
+      "query": "Are paved access roads or farm parcel corridors visible?",
+      "inputs": [
+        {
+          "file": "input_1_S2A_MSIL2A_20170617T113321_N9999_R080_T29UPU_06_86_rgb.tif",
+          "size_bytes": 43526,
+          "exists": true,
+          "crs": "None",
+          "count": 3,
+          "width": 120,
+          "height": 120,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            0.0,
+            120.0,
+            120.0
+          ],
+          "role": "Sentinel-2 True Color RGB (Road Network)"
+        }
+      ],
+      "previews": [
+        "preview_1_S2A_MSIL2A_20170617T113321_N9999_R080_T29UPU_06_86_B04.png"
+      ],
+      "visual_evidence": "output_grounding_overlay.png",
+      "confidence": 0.918,
+      "latency_ms": 360.3,
+      "output_text": "**Visual Question Answering (Transportation Infrastructure)**:\nPaved access routes and transport corridors are visible in this satellite acquisition.\n\n- **Dominant Setting**: Complex cultivation patterns\n- **Pavement & Layout**: Engineered roadway alignment localized at `[0.15, 0.35, 0.85, 0.65]` connecting adjacent parcels.\n- **Connectivity**: Connects agricultural holdings and local settlements with established rights-of-way.",
+      "regions_detected": 1
+    },
+    {
+      "example_id": "example_06",
+      "title": "Discontinuous Urban Settlement Grid",
+      "biome": "Arable land & Urban fabric",
+      "query": "Identify internal street network and structural connectivity.",
+      "inputs": [
+        {
+          "file": "input_1_S2A_MSIL2A_20170613T101031_N9999_R022_T33UUP_64_46_rgb.tif",
+          "size_bytes": 43526,
+          "exists": true,
+          "crs": "None",
+          "count": 3,
+          "width": 120,
+          "height": 120,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            0.0,
+            120.0,
+            120.0
+          ],
+          "role": "Sentinel-2 True Color RGB (Road Network)"
+        }
+      ],
+      "previews": [
+        "preview_1_S2A_MSIL2A_20170613T101031_N9999_R022_T33UUP_64_46_B04.png"
+      ],
+      "visual_evidence": "output_grounding_overlay.png",
+      "confidence": 0.918,
+      "latency_ms": 17.1,
+      "output_text": "**Visual Question Answering (Transportation Infrastructure)**:\nPaved access routes and transport corridors are visible in this satellite acquisition.\n\n- **Dominant Setting**: Arable land\n- **Pavement & Layout**: Engineered roadway alignment localized at `[0.15, 0.35, 0.85, 0.65]` connecting adjacent parcels.\n- **Connectivity**: Connects agricultural holdings and local settlements with established rights-of-way.",
+      "regions_detected": 1
+    },
+    {
+      "example_id": "example_07",
+      "title": "Arable Agricultural Access Tracks",
+      "biome": "Land principally occupied by agriculture",
+      "query": "Identify engineered roadways and field parcel boundaries.",
+      "inputs": [
+        {
+          "file": "input_1_S2A_MSIL2A_20170704T112111_N9999_R037_T29SND_20_12_rgb.tif",
+          "size_bytes": 43526,
+          "exists": true,
+          "crs": "None",
+          "count": 3,
+          "width": 120,
+          "height": 120,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            0.0,
+            120.0,
+            120.0
+          ],
+          "role": "Sentinel-2 True Color RGB (Road Network)"
+        }
+      ],
+      "previews": [
+        "preview_1_S2A_MSIL2A_20170704T112111_N9999_R037_T29SND_20_12_B04.png"
+      ],
+      "visual_evidence": null,
+      "confidence": 0.932,
+      "latency_ms": 3.0,
+      "output_text": "**Visual Question Answering (Negative Road Localization)**: No major paved highways or engineered transport corridors are observed in this tile. The acquisition covers a continuous natural **Land principally occupied by agriculture, with significant areas of natural vegetation** canopy with uninterrupted ecological coverage.",
+      "regions_detected": 0
+    },
+    {
+      "example_id": "example_08",
+      "title": "Agricultural Transportation Route",
+      "biome": "Arable land",
+      "query": "Are paved roads or transport rights-of-way present?",
+      "inputs": [
+        {
+          "file": "input_1_S2A_MSIL2A_20170701T093031_N9999_R136_T35VPK_81_12_rgb.tif",
+          "size_bytes": 43526,
+          "exists": true,
+          "crs": "None",
+          "count": 3,
+          "width": 120,
+          "height": 120,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            0.0,
+            120.0,
+            120.0
+          ],
+          "role": "Sentinel-2 True Color RGB (Road Network)"
+        }
+      ],
+      "previews": [
+        "preview_1_S2A_MSIL2A_20170701T093031_N9999_R136_T35VPK_81_12_B04.png"
+      ],
+      "visual_evidence": null,
+      "confidence": 0.932,
+      "latency_ms": 4.0,
+      "output_text": "**Visual Question Answering (Negative Road Localization)**: No major paved highways or engineered transport corridors are observed in this tile. The acquisition covers a continuous natural **Coniferous forest** canopy with uninterrupted ecological coverage.",
+      "regions_detected": 0
+    },
+    {
+      "example_id": "example_09",
+      "title": "Rural Transport Interface",
+      "biome": "Pastures & rural tracks",
+      "query": "Evaluate transportation access and rural connectivity.",
+      "inputs": [
+        {
+          "file": "input_1_S2A_MSIL2A_20170617T113321_N9999_R080_T29UPU_55_60_rgb.tif",
+          "size_bytes": 43526,
+          "exists": true,
+          "crs": "None",
+          "count": 3,
+          "width": 120,
+          "height": 120,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            0.0,
+            120.0,
+            120.0
+          ],
+          "role": "Sentinel-2 True Color RGB (Road Network)"
+        }
+      ],
+      "previews": [
+        "preview_1_S2A_MSIL2A_20170617T113321_N9999_R080_T29UPU_55_60_B04.png"
+      ],
+      "visual_evidence": "output_grounding_overlay.png",
+      "confidence": 0.918,
+      "latency_ms": 17.1,
+      "output_text": "**Visual Question Answering (Transportation Infrastructure)**:\nPaved access routes and transport corridors are visible in this satellite acquisition.\n\n- **Dominant Setting**: Arable land\n- **Pavement & Layout**: Engineered roadway alignment localized at `[0.15, 0.35, 0.85, 0.65]` connecting adjacent parcels.\n- **Connectivity**: Connects agricultural holdings and local settlements with established rights-of-way.",
+      "regions_detected": 1
+    },
+    {
+      "example_id": "example_10",
+      "title": "Suburban Perimeter Roadway",
+      "biome": "Complex cultivation patterns",
+      "query": "Delineate asphalt roadway layout and vehicle transit corridor.",
+      "inputs": [
+        {
+          "file": "input_1_S2A_MSIL2A_20170617T113321_N9999_R080_T29UPU_48_66_rgb.tif",
+          "size_bytes": 43526,
+          "exists": true,
+          "crs": "None",
+          "count": 3,
+          "width": 120,
+          "height": 120,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            0.0,
+            120.0,
+            120.0
+          ],
+          "role": "Sentinel-2 True Color RGB (Road Network)"
+        }
+      ],
+      "previews": [
+        "preview_1_S2A_MSIL2A_20170617T113321_N9999_R080_T29UPU_48_66_B04.png"
+      ],
+      "visual_evidence": "output_grounding_overlay.png",
+      "confidence": 0.918,
+      "latency_ms": 17.8,
+      "output_text": "**Visual Question Answering (Transportation Infrastructure)**:\nPaved access routes and transport corridors are visible in this satellite acquisition.\n\n- **Dominant Setting**: Arable land\n- **Pavement & Layout**: Engineered roadway alignment localized at `[0.15, 0.35, 0.85, 0.65]` connecting adjacent parcels.\n- **Connectivity**: Connects agricultural holdings and local settlements with established rights-of-way.",
+      "regions_detected": 1
+    }
+  ]
+}

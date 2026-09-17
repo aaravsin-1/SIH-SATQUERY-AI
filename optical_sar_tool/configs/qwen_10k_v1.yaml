@@ -1,0 +1,42 @@
+# Qwen2.5-7B-Instruct + DeCUR fusion training config
+# Optimized for RTX Pro 6000 (96GB VRAM) — full bf16, no quantization
+# Run: python train_qwen.py --config configs/qwen_10k_v1.yaml
+
+# Data paths
+s1_dir: real_data/BigEarthNet-S1
+s2_dir: real_data/BigEarthNet-S2
+train_index_parquet: data_index/train_balanced.parquet
+val_index_parquet: data_index/val_real.parquet
+norm_stats_path: configs/norm_stats_real.yaml
+decur_checkpoint_path: ./checkpoints/rn50_ssl4eo-s12_joint_decur_ep100.pth
+
+# Model — full bf16 on RTX Pro 6000 (96GB VRAM)
+qwen_model: Qwen/Qwen2.5-7B-Instruct
+load_in_4bit: false
+sar_already_db: false
+
+# Training — 3 epochs, aggressive batch for speed
+max_epochs: 3
+batch_size: 16
+grad_accum_steps: 1
+num_workers: 8
+lr: 2.0e-4
+max_seq_len: 512
+save_every_epochs: 1
+log_every_steps: 25
+
+# LoRA config
+lora_r: 64
+lora_alpha: 16
+lora_dropout: 0.05
+modality_dropout_p: 0.15
+
+# v2 improvements
+class_balanced_sampling: true
+diverse_questions: true
+cosine_lr: true
+warmup_steps: 50
+unfreeze_layer4: true
+use_cross_attention: true
+
+output_dir: ./runs/qwen_v1

@@ -1,0 +1,85 @@
+{
+  "example_id": "example_08",
+  "title": "Delhi Multitemporal Water Invariance",
+  "biome": "Delhi Sector (Water Stability)",
+  "query": "Have the areas of water decreased or remained stable across the two observation dates?",
+  "inputs": [
+    {
+      "file": "input_1_delhi_epoch1_20250110T103000.tif",
+      "size_bytes": 788594,
+      "exists": true,
+      "crs": "EPSG:32643",
+      "count": 3,
+      "width": 512,
+      "height": 512,
+      "res": [
+        2.34,
+        2.34
+      ],
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "bounds": [
+        654300.0,
+        3144540.0,
+        655500.0,
+        3145740.0
+      ],
+      "wgs84_bounds": [
+        76.57534,
+        28.418061,
+        76.587749,
+        28.429032
+      ],
+      "coords": "28.4235\u00b0N, 76.5815\u00b0E",
+      "lat": 28.4235,
+      "lon": 76.5815,
+      "role": "Epoch 1 (2025-01-10)"
+    },
+    {
+      "file": "input_2_delhi_epoch2_20260110T103000.tif",
+      "size_bytes": 788594,
+      "exists": true,
+      "crs": "EPSG:32643",
+      "count": 3,
+      "width": 512,
+      "height": 512,
+      "res": [
+        2.34,
+        2.34
+      ],
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "bounds": [
+        654300.0,
+        3144540.0,
+        655500.0,
+        3145740.0
+      ],
+      "wgs84_bounds": [
+        76.57534,
+        28.418061,
+        76.587749,
+        28.429032
+      ],
+      "coords": "28.4235\u00b0N, 76.5815\u00b0E",
+      "lat": 28.4235,
+      "lon": 76.5815,
+      "role": "Epoch 2 (2026-01-10)"
+    }
+  ],
+  "previews": [
+    "preview_1_delhi_epoch1_20250110T103000.png",
+    "preview_2_delhi_epoch2_20260110T103000.png"
+  ],
+  "visual_evidence": "output_change_overlay.png",
+  "confidence": 0.868,
+  "latency_ms": 484.6,
+  "output_text": "**Multitemporal Change Evaluation**:\nThe built-up structural surface has **increased significantly** between Epoch 1 and Epoch 2.\n\nKey Neural Observations:\n\u2022 Neural Change Probability: Peak confidence `0.6946`, Mean `0.1613`.\n\u2022 Detected Change Area: `25.0%` of the spatial patch grid shows multitemporal variation.\n\u2022 Primary Transition: **New Structural Construction (Built-up Facility)** localized around `[0.0, 0.64, 0.39, 0.97]`.\n\u2022 Natural Cover: Baseline hydrological features and invariant residential sectors remained stable across epochs.",
+  "regions_detected": 0
+}

@@ -1,0 +1,17 @@
+# SatQueryAI Stage 4 — Core Dependencies for Model Inference & Pipeline
+# Tested on Python 3.10 / 3.11 with CUDA 12.1 / 12.4
+
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.37.0,<4.38.0
+peft>=0.7.0
+bitsandbytes>=0.42.0
+accelerate>=0.26.0
+gradio>=4.0.0
+Pillow>=10.0.0
+numpy>=1.24.0,<3.0.0
+matplotlib>=3.7.0
+scipy>=1.10.0
+einops>=0.7.0
+sentencepiece>=0.1.99
+tokenizers>=0.15.0

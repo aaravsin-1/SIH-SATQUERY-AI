@@ -1,0 +1,16 @@
+[submodule "AGENTFORSIH"]
+	path = AGENTFORSIH
+	url = https://github.com/aaravsin-1/AGENTFORSIH.git
+	branch = feature/multimodal-vision-agent
+[submodule "yay-what-s-happening"]
+	path = yay-what-s-happening
+	url = https://github.com/aaravsin-1/yay-what-s-happening.git
+	branch = main
+[submodule "GeoChat"]
+	path = GeoChat
+	url = https://github.com/mbzuai-oryx/GeoChat.git
+	branch = main
+[submodule "test1"]
+	path = test1
+	url = https://github.com/aaravsin-1/sweet-sih-test.git
+	branch = main

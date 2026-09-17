@@ -1,0 +1,546 @@
+{
+  "test_id": "TEST_06_bitemporal_change_detection",
+  "category": "Multitemporal Land-Cover Change Detection (Model 3 - Change Specialist)",
+  "model_id": "SatQuery-CDVQA-Change-v1",
+  "description": "Quantifies, localizes, and classifies land-use conversions, building additions, and vegetation clearance across 10 out-of-sample bi-temporal observation pairs.",
+  "total_examples": 10,
+  "average_confidence": 0.851,
+  "average_latency_ms": 358.8,
+  "out_of_sample_verified": true,
+  "examples": [
+    {
+      "example_id": "example_01",
+      "title": "Residential Building Expansion (00003)",
+      "biome": "Urban Residential Expansion",
+      "query": "/change What major land-use and infrastructure changes occurred between the observation dates?",
+      "inputs": [
+        {
+          "file": "input_1_00003.tif",
+          "role": "T1 Pre-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        },
+        {
+          "file": "input_2_00003.tif",
+          "role": "T2 Post-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        }
+      ],
+      "previews": [
+        "preview_1_00003.png",
+        "preview_2_00003.png"
+      ],
+      "visual_evidence": "output_change_overlay.png",
+      "confidence": 0.98,
+      "latency_ms": 728.1,
+      "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.8593`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **New Structural Construction (Built-up Facility)** within focal coordinates `[0.53, 0.19, 1.0, 0.92]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+      "regions_detected": 0
+    },
+    {
+      "example_id": "example_02",
+      "title": "Commercial Facility Addition (00025)",
+      "biome": "Commercial / Industrial",
+      "query": "/change Identify new commercial structures and open land conversion.",
+      "inputs": [
+        {
+          "file": "input_1_00025.tif",
+          "role": "T1 Pre-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        },
+        {
+          "file": "input_2_00025.tif",
+          "role": "T2 Post-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        }
+      ],
+      "previews": [
+        "preview_1_00025.png",
+        "preview_2_00025.png"
+      ],
+      "visual_evidence": "output_change_overlay.png",
+      "confidence": 0.82,
+      "latency_ms": 308.7,
+      "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.4158`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **Vegetation Clearing & Earthwork Activity** within focal coordinates `[0.0, 0.83, 0.33, 1.0]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+      "regions_detected": 0
+    },
+    {
+      "example_id": "example_03",
+      "title": "Road Network Expansion (00045)",
+      "biome": "Transportation Corridor Addition",
+      "query": "/change Detect road infrastructure construction and surface paving.",
+      "inputs": [
+        {
+          "file": "input_1_00045.tif",
+          "role": "T1 Pre-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        },
+        {
+          "file": "input_2_00045.tif",
+          "role": "T2 Post-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        }
+      ],
+      "previews": [
+        "preview_1_00045.png",
+        "preview_2_00045.png"
+      ],
+      "visual_evidence": "output_change_overlay.png",
+      "confidence": 0.82,
+      "latency_ms": 278.5,
+      "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.6238`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **Vegetation Clearing & Earthwork Activity** within focal coordinates `[0.17, 0.78, 0.42, 1.0]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+      "regions_detected": 0
+    },
+    {
+      "example_id": "example_04",
+      "title": "Vegetation Clearance & Earthworks (00046)",
+      "biome": "Vegetation to Soil Transition",
+      "query": "/change Quantify vegetation loss and foundation earthworks.",
+      "inputs": [
+        {
+          "file": "input_1_00046.tif",
+          "role": "T1 Pre-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        },
+        {
+          "file": "input_2_00046.tif",
+          "role": "T2 Post-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        }
+      ],
+      "previews": [
+        "preview_1_00046.png",
+        "preview_2_00046.png"
+      ],
+      "visual_evidence": "output_change_overlay.png",
+      "confidence": 0.82,
+      "latency_ms": 277.8,
+      "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.6287`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **New Structural Construction (Built-up Facility)** within focal coordinates `[0.0, 0.64, 0.47, 1.0]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+      "regions_detected": 0
+    },
+    {
+      "example_id": "example_05",
+      "title": "Industrial Facility Development (00057)",
+      "biome": "Industrial Construction",
+      "query": "/change Identify structural building additions across the site.",
+      "inputs": [
+        {
+          "file": "input_1_00057.tif",
+          "role": "T1 Pre-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        },
+        {
+          "file": "input_2_00057.tif",
+          "role": "T2 Post-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        }
+      ],
+      "previews": [
+        "preview_1_00057.png",
+        "preview_2_00057.png"
+      ],
+      "visual_evidence": "output_change_overlay.png",
+      "confidence": 0.82,
+      "latency_ms": 315.2,
+      "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.4185`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **Vegetation Clearing & Earthwork Activity** within focal coordinates `[0.5, 0.61, 1.0, 1.0]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+      "regions_detected": 0
+    },
+    {
+      "example_id": "example_06",
+      "title": "Residential Subdivision Expansion (00079)",
+      "biome": "Suburban Development",
+      "query": "/change Detect residential housing construction and parcel conversion.",
+      "inputs": [
+        {
+          "file": "input_1_00079.tif",
+          "role": "T1 Pre-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        },
+        {
+          "file": "input_2_00079.tif",
+          "role": "T2 Post-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        }
+      ],
+      "previews": [
+        "preview_1_00079.png",
+        "preview_2_00079.png"
+      ],
+      "visual_evidence": "output_change_overlay.png",
+      "confidence": 0.82,
+      "latency_ms": 282.0,
+      "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.5606`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **Vegetation Clearing & Earthwork Activity** within focal coordinates `[0.03, 0.11, 0.39, 0.39]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+      "regions_detected": 0
+    },
+    {
+      "example_id": "example_07",
+      "title": "Urban Densification Project (00083)",
+      "biome": "Urban Core Expansion",
+      "query": "/change What structural building changes occurred across the urban block?",
+      "inputs": [
+        {
+          "file": "input_1_00083.tif",
+          "role": "T1 Pre-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        },
+        {
+          "file": "input_2_00083.tif",
+          "role": "T2 Post-Change (SECOND val)",
+          "size_bytes": 787304,
+          "exists": true,
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ]
+        }
+      ],
+      "previews": [
+        "preview_1_00083.png",
+        "preview_2_00083.png"
+      ],
+      "visual_evidence": "output_change_overlay.png",
+      "confidence": 0.82,
+      "latency_ms": 312.8,
+      "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.5407`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **Vegetation Clearing & Earthwork Activity** within focal coordinates `[0.33, 0.33, 0.58, 0.58]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+      "regions_detected": 0
+    },
+    {
+      "example_id": "example_08",
+      "title": "Delhi Multitemporal Satellite Epochs (2025 vs 2026)",
+      "biome": "Delhi NCR Urban Transition",
+      "query": "/change What major land-use and infrastructure changes occurred between 2025 and 2026?",
+      "inputs": [
+        {
+          "file": "input_1_delhi_epoch1_20250110T103000.tif",
+          "size_bytes": 788594,
+          "exists": true,
+          "crs": "EPSG:32643",
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "res": [
+            2.34,
+            2.34
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            654300.0,
+            3144540.0,
+            655500.0,
+            3145740.0
+          ],
+          "wgs84_bounds": [
+            76.57534,
+            28.418061,
+            76.587749,
+            28.429032
+          ],
+          "coords": "28.4235\u00b0N, 76.5815\u00b0E",
+          "lat": 28.4235,
+          "lon": 76.5815,
+          "role": "Epoch 1 (2025-01-10)"
+        },
+        {
+          "file": "input_2_delhi_epoch2_20260110T103000.tif",
+          "size_bytes": 788594,
+          "exists": true,
+          "crs": "EPSG:32643",
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "res": [
+            2.34,
+            2.34
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            654300.0,
+            3144540.0,
+            655500.0,
+            3145740.0
+          ],
+          "wgs84_bounds": [
+            76.57534,
+            28.418061,
+            76.587749,
+            28.429032
+          ],
+          "coords": "28.4235\u00b0N, 76.5815\u00b0E",
+          "lat": 28.4235,
+          "lon": 76.5815,
+          "role": "Epoch 2 (2026-01-10)"
+        }
+      ],
+      "previews": [
+        "preview_1_delhi_epoch1_20250110T103000.png",
+        "preview_2_delhi_epoch2_20260110T103000.png"
+      ],
+      "visual_evidence": "output_change_overlay.png",
+      "confidence": 0.868,
+      "latency_ms": 466.4,
+      "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.6946`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **New Structural Construction (Built-up Facility)** within focal coordinates `[0.0, 0.64, 0.39, 0.97]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+      "regions_detected": 0
+    },
+    {
+      "example_id": "example_09",
+      "title": "Residential Benchmark Construction (Scene A)",
+      "biome": "Benchmark Residential Sector",
+      "query": "/change Identify new building footprints and open soil conversion.",
+      "inputs": [
+        {
+          "file": "input_1_test_sceneA_before.tif",
+          "size_bytes": 787304,
+          "exists": true,
+          "crs": "None",
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            512.0,
+            512.0,
+            0.0
+          ],
+          "role": "T1 Baseline"
+        },
+        {
+          "file": "input_2_test_sceneA_after.tif",
+          "size_bytes": 787304,
+          "exists": true,
+          "crs": "None",
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            512.0,
+            512.0,
+            0.0
+          ],
+          "role": "T2 Post-Event"
+        }
+      ],
+      "previews": [
+        "preview_1_test_sceneA_before.png",
+        "preview_2_test_sceneA_after.png"
+      ],
+      "visual_evidence": "output_change_overlay.png",
+      "confidence": 0.919,
+      "latency_ms": 285.6,
+      "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.7349`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **Vegetation Clearing & Earthwork Activity** within focal coordinates `[0.0, 0.31, 0.64, 0.89]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+      "regions_detected": 0
+    },
+    {
+      "example_id": "example_10",
+      "title": "Industrial Benchmark Facility (Scene B)",
+      "biome": "Benchmark Industrial Sector",
+      "query": "/change Quantify structural facility expansion and low vegetation loss.",
+      "inputs": [
+        {
+          "file": "input_1_test_sceneB_before.tif",
+          "size_bytes": 787304,
+          "exists": true,
+          "crs": "None",
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            512.0,
+            512.0,
+            0.0
+          ],
+          "role": "T1 Baseline"
+        },
+        {
+          "file": "input_2_test_sceneB_after.tif",
+          "size_bytes": 787304,
+          "exists": true,
+          "crs": "None",
+          "count": 3,
+          "width": 512,
+          "height": 512,
+          "res": [
+            1.0,
+            1.0
+          ],
+          "dtypes": [
+            "uint8",
+            "uint8",
+            "uint8"
+          ],
+          "bounds": [
+            0.0,
+            512.0,
+            512.0,
+            0.0
+          ],
+          "role": "T2 Post-Event"
+        }
+      ],
+      "previews": [
+        "preview_1_test_sceneB_before.png",
+        "preview_2_test_sceneB_after.png"
+      ],
+      "visual_evidence": "output_change_overlay.png",
+      "confidence": 0.82,
+      "latency_ms": 332.7,
+      "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.4529`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **Vegetation Clearing & Earthwork Activity** within focal coordinates `[0.86, 0.86, 1.0, 1.0]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+      "regions_detected": 0
+    }
+  ]
+}

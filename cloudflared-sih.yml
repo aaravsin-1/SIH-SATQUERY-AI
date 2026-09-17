@@ -1,0 +1,7 @@
+tunnel: f7171bb2-3a4f-4d2a-9219-34c6446e8272
+credentials-file: C:\Users\aarav\.cloudflared\f7171bb2-3a4f-4d2a-9219-34c6446e8272.json
+
+ingress:
+  - hostname: sih.aaravsinghal.tech
+    service: http://localhost:8000
+  - service: http_status:404

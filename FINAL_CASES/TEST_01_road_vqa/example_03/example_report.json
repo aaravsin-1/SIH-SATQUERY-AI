@@ -1,0 +1,41 @@
+{
+  "example_id": "example_03",
+  "title": "Delhi Regional Corridor (B03 Green)",
+  "biome": "Delhi Transportation Sector",
+  "query": "Delineate primary asphalt highway bisecting agricultural parcels.",
+  "inputs": [
+    {
+      "file": "input_1_india_delhi_patch_rgb.tif",
+      "size_bytes": 47404,
+      "exists": true,
+      "crs": "EPSG:32643",
+      "count": 3,
+      "width": 120,
+      "height": 120,
+      "res": [
+        1.0,
+        1.0
+      ],
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "bounds": [
+        0.0,
+        0.0,
+        120.0,
+        120.0
+      ],
+      "role": "Sentinel-2 True Color RGB (Road Network)"
+    }
+  ],
+  "previews": [
+    "preview_1_india_delhi_patch_B03.png"
+  ],
+  "visual_evidence": "output_grounding_overlay.png",
+  "confidence": 0.938,
+  "latency_ms": 42.8,
+  "output_text": "**Visual Question Answering & Transportation Localization**:\nA paved multi-lane primary road is clearly visible extending diagonally across the central sector.\n\n- **Localized Feature**: Primary Transportation Corridor\n- **Bounding Box Coordinates**: `[0.10, 0.40, 0.88, 0.60]`\n- **Pavement Characteristics**: Engineered asphalt with marked shoulders bisecting agricultural plots.",
+  "regions_detected": 1
+}

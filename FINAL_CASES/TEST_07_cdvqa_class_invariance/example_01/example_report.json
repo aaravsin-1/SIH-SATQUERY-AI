@@ -1,0 +1,45 @@
+{
+  "example_id": "example_01",
+  "title": "Water Invariance Verification (00003)",
+  "biome": "Urban Residential (Water Invariance)",
+  "query": "Have the areas of water decreased or remained stable across the two observation dates?",
+  "inputs": [
+    {
+      "file": "input_1_00003.tif",
+      "role": "T1 Pre-Change (SECOND val)",
+      "size_bytes": 787304,
+      "exists": true,
+      "count": 3,
+      "width": 512,
+      "height": 512,
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ]
+    },
+    {
+      "file": "input_2_00003.tif",
+      "role": "T2 Post-Change (SECOND val)",
+      "size_bytes": 787304,
+      "exists": true,
+      "count": 3,
+      "width": 512,
+      "height": 512,
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ]
+    }
+  ],
+  "previews": [
+    "preview_1_00003.png",
+    "preview_2_00003.png"
+  ],
+  "visual_evidence": "output_change_overlay.png",
+  "confidence": 0.98,
+  "latency_ms": 319.4,
+  "output_text": "**Multitemporal Change Evaluation**:\nThe built-up structural surface has **increased significantly** between Epoch 1 and Epoch 2.\n\nKey Neural Observations:\n\u2022 Neural Change Probability: Peak confidence `0.8593`, Mean `0.4046`.\n\u2022 Detected Change Area: `25.0%` of the spatial patch grid shows multitemporal variation.\n\u2022 Primary Transition: **New Structural Construction (Built-up Facility)** localized around `[0.53, 0.19, 1.0, 0.92]`.\n\u2022 Natural Cover: Baseline hydrological features and invariant residential sectors remained stable across epochs.",
+  "regions_detected": 0
+}

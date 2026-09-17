@@ -1,0 +1,67 @@
+{
+  "example_id": "example_09",
+  "title": "Playground & Water Negative Control (Scene A)",
+  "biome": "Benchmark Scene A",
+  "query": "Have the areas of water changed?",
+  "inputs": [
+    {
+      "file": "input_1_test_sceneA_before.tif",
+      "size_bytes": 787304,
+      "exists": true,
+      "crs": "None",
+      "count": 3,
+      "width": 512,
+      "height": 512,
+      "res": [
+        1.0,
+        1.0
+      ],
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "bounds": [
+        0.0,
+        512.0,
+        512.0,
+        0.0
+      ],
+      "role": "T1 Baseline"
+    },
+    {
+      "file": "input_2_test_sceneA_after.tif",
+      "size_bytes": 787304,
+      "exists": true,
+      "crs": "None",
+      "count": 3,
+      "width": 512,
+      "height": 512,
+      "res": [
+        1.0,
+        1.0
+      ],
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "bounds": [
+        0.0,
+        512.0,
+        512.0,
+        0.0
+      ],
+      "role": "T2 Post-Event"
+    }
+  ],
+  "previews": [
+    "preview_1_test_sceneA_before.png",
+    "preview_2_test_sceneA_after.png"
+  ],
+  "visual_evidence": "output_change_overlay.png",
+  "confidence": 0.919,
+  "latency_ms": 313.3,
+  "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.7349`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **Vegetation Clearing & Earthwork Activity** within focal coordinates `[0.0, 0.31, 0.64, 0.89]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+  "regions_detected": 0
+}

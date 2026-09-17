@@ -1,0 +1,45 @@
+{
+  "example_id": "example_02",
+  "title": "Tree Canopy Stability (00025)",
+  "biome": "Commercial (Canopy Invariance)",
+  "query": "Did the preserved tree canopy experience any change?",
+  "inputs": [
+    {
+      "file": "input_1_00025.tif",
+      "role": "T1 Pre-Change (SECOND val)",
+      "size_bytes": 787304,
+      "exists": true,
+      "count": 3,
+      "width": 512,
+      "height": 512,
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ]
+    },
+    {
+      "file": "input_2_00025.tif",
+      "role": "T2 Post-Change (SECOND val)",
+      "size_bytes": 787304,
+      "exists": true,
+      "count": 3,
+      "width": 512,
+      "height": 512,
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ]
+    }
+  ],
+  "previews": [
+    "preview_1_00025.png",
+    "preview_2_00025.png"
+  ],
+  "visual_evidence": "output_change_overlay.png",
+  "confidence": 0.82,
+  "latency_ms": 318.0,
+  "output_text": "**Deep Learning Bi-Temporal Change Detection**:\n\n1. **Neural Detection Summary**:\n   \u2022 BiTemporalChangeModule (ViT-L/14 + Stage 4 Checkpoint) evaluated `[36, 36]` spatial patch units.\n   \u2022 Peak Change Probability: `0.4158`, Active Change Footprint: `25.0%`.\n\n2. **Primary Identified Transition**:\n   \u2022 **Vegetation Clearing & Earthwork Activity** within focal coordinates `[0.0, 0.83, 0.33, 1.0]`.\n\n3. **Physical Land-Cover Status**:\n   \u2022 New physical development and earthwork activities confirmed by pixel-accurate thermal heatmap overlay, while baseline hydrological and invariant sectors remained stable.",
+  "regions_detected": 0
+}

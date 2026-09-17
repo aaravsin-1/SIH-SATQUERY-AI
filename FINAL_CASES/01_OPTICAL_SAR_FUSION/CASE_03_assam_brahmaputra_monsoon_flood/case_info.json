@@ -1,0 +1,38 @@
+{
+  "case_id": "CASE_03_assam_brahmaputra_monsoon_flood",
+  "location": "Brahmaputra River Valley, Assam, India",
+  "coordinates": "26.23\u00b0N, 92.20\u00b0E",
+  "out_of_sample_status": "Fresh Global Sentinel-1/2 Acquisition (September 2026 - 100% Out of Training Sample)",
+  "optical_condition": "Deep monsoon cloud cover (86.7% cloud cover, Sentinel-2C acquisition 2026-09-02). Ground river systems completely obscured by blue/white cloud tops.",
+  "sar_advantage": "Sentinel-1D C-SAR microwave radar (2026-09-08) penetrates through monsoon cloud deck, delineating braided river sandbars, water inundation channels, and embankments.",
+  "query": "/fusion Cross-analyze flooded river channels and saturated floodplains beneath dense monsoon clouds using optical-SAR neural fusion.",
+  "recommended_model": "SatQuery-OpticalSAR-Fusion-v1 (DeCUR ResNet-50 Dual Tower)",
+  "model_assessment": "**Optical + SAR Cross-Modal Surface Assessment**:\n\n1. **Sentinel-1 SAR Radar Observations**:\n   \u2022 Mean VV Backscatter: `23.42 dB`, VH: `20.23 dB`.\n   \u2022 Primary Scattering Mechanism: **High Double-Bounce Dihedral (Urban Facades / Structures)**.\n   \u2022 Microwave radar signals penetrate surface haze and cloud obscuration completely, identifying specular reflection characteristic of standing water.\n\n2. **Sentinel-2 Optical Observations**:\n   \u2022 NIR Mean Reflectance: `0.7712`, NDWI Index: `0.133`.\n   \u2022 Corroborates dark standing moisture and low NIR reflectance across the central depressed basin.\n\n3. **DeCUR Multimodal Fusion Synthesis**:\n   \u2022 Fused Vision Representation: `[1, 32, 4096]` tokens generated with cross-modal alignment score `0.347`.\n   \u2022 Joint analysis confirms surface inundation while isolating peripheral agricultural zones showing high moisture saturation.",
+  "confidence": 0.967,
+  "cross_modal_alignment": 0.3467,
+  "verification_ground_truth": {
+    "location_name": "Brahmaputra River North Bank Floodplain, Sonitpur, Assam, India",
+    "coordinates": {
+      "latitude": 26.626068,
+      "longitude": 92.546522,
+      "wgs84_bbox": [
+        92.540473,
+        26.620631,
+        92.552571,
+        26.631504
+      ]
+    },
+    "map_links": {
+      "google_maps": "https://www.google.com/maps?q=26.626068,92.546522",
+      "openstreetmap": "https://www.openstreetmap.org/?mlat=26.626068&mlon=92.546522#map=15/26.626068/92.546522",
+      "copernicus_dataspace_browser": "https://browser.dataspace.copernicus.eu/?lat=26.626068&lng=92.546522&zoom=14"
+    },
+    "clear_reference_acquisition": {
+      "satellite_id": "S2C_46RDQ_20260303_0_L2A",
+      "acquisition_date": "2026-03-03",
+      "cloud_cover_percent": 0.23,
+      "preview_file": "preview_3_clear_ground_truth.png",
+      "3way_comparison_file": "verification_3way_comparison.png"
+    }
+  }
+}

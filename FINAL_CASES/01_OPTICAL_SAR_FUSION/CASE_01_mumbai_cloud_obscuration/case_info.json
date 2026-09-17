@@ -1,0 +1,35 @@
+{
+  "case_id": "CASE_01_mumbai_cloud_obscuration",
+  "location": "Mumbai Coastal Metropolitan Region, India",
+  "coordinates": "19.3853\u00b0N, 72.6661\u00b0E",
+  "out_of_sample_status": "Strictly Withheld Real Sentinel-1/2 Acquisition (Non-training)",
+  "optical_condition": "Dense monsoon cumulus/stratus cloud deck (>75% cloud cover, NIR reflectance 0.340, visible DN >4000-10000). Ground surface completely obscured.",
+  "sar_advantage": "Active C-band microwave radar (5.405 GHz) penetrates cloud deck, resolving high double-bounce dihedral urban facades (+17.13 dB VV) and specular water boundaries.",
+  "query": "/fusion Assess flood extent and surface water pooling under cloud cover by fusing optical spectral reflectance and SAR microwave backscatter.",
+  "recommended_model": "SatQuery-OpticalSAR-Fusion-v1 (DeCUR ResNet-50 Dual Tower)",
+  "verification_ground_truth": {
+    "location_name": "Vasai Creek / Mumbai Northern Coast, Maharashtra, India",
+    "coordinates": {
+      "latitude": 19.38531,
+      "longitude": 72.666141,
+      "wgs84_bbox": [
+        72.631422,
+        19.352363,
+        72.70086,
+        19.418257
+      ]
+    },
+    "map_links": {
+      "google_maps": "https://www.google.com/maps?q=19.385310,72.666141",
+      "openstreetmap": "https://www.openstreetmap.org/?mlat=19.385310&mlon=72.666141#map=15/19.385310/72.666141",
+      "copernicus_dataspace_browser": "https://browser.dataspace.copernicus.eu/?lat=19.385310&lng=72.666141&zoom=14"
+    },
+    "clear_reference_acquisition": {
+      "satellite_id": "S2B_42QZG_20260411_0_L2A",
+      "acquisition_date": "2026-04-11",
+      "cloud_cover_percent": 0.77,
+      "preview_file": "preview_3_clear_ground_truth.png",
+      "3way_comparison_file": "verification_3way_comparison.png"
+    }
+  }
+}

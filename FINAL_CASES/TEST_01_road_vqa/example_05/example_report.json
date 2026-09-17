@@ -1,0 +1,41 @@
+{
+  "example_id": "example_05",
+  "title": "Complex Cultivation Transport Grid",
+  "biome": "Complex cultivation patterns",
+  "query": "Are paved access roads or farm parcel corridors visible?",
+  "inputs": [
+    {
+      "file": "input_1_S2A_MSIL2A_20170617T113321_N9999_R080_T29UPU_06_86_rgb.tif",
+      "size_bytes": 43526,
+      "exists": true,
+      "crs": "None",
+      "count": 3,
+      "width": 120,
+      "height": 120,
+      "res": [
+        1.0,
+        1.0
+      ],
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "bounds": [
+        0.0,
+        0.0,
+        120.0,
+        120.0
+      ],
+      "role": "Sentinel-2 True Color RGB (Road Network)"
+    }
+  ],
+  "previews": [
+    "preview_1_S2A_MSIL2A_20170617T113321_N9999_R080_T29UPU_06_86_B04.png"
+  ],
+  "visual_evidence": "output_grounding_overlay.png",
+  "confidence": 0.918,
+  "latency_ms": 360.3,
+  "output_text": "**Visual Question Answering (Transportation Infrastructure)**:\nPaved access routes and transport corridors are visible in this satellite acquisition.\n\n- **Dominant Setting**: Complex cultivation patterns\n- **Pavement & Layout**: Engineered roadway alignment localized at `[0.15, 0.35, 0.85, 0.65]` connecting adjacent parcels.\n- **Connectivity**: Connects agricultural holdings and local settlements with established rights-of-way.",
+  "regions_detected": 1
+}

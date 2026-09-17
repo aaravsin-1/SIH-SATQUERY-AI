@@ -1,0 +1,34 @@
+# S2-only GeoChat training config — Branch 2
+# Trains on BigEarthNet.txt VQA/captioning/MCQ/bbox data
+# Uses only S2 (optical) patches, S1 (SAR) is zeroed out
+# Local RTX 4070 Laptop (8.6GB VRAM) — 4-bit quantized
+
+s2_dir: real_data/BigEarthNet-S2
+train_index_parquet: data_index/train_s2_vqa.parquet
+norm_stats_path: configs/norm_stats_real.yaml
+decur_checkpoint_path: ./checkpoints/rn50_ssl4eo-s12_joint_decur_ep100.pth
+geochat_repo: MBZUAI/geochat-7B
+load_in_4bit: false
+
+# Training hyperparams — JarvisLabs A100-40GB (bf16)
+batch_size: 8
+grad_accum_steps: 2
+num_workers: 8
+lr: 2.0e-4
+max_epochs: 3
+max_seq_len: 512
+save_every_steps: 500
+log_every_steps: 20
+
+# LoRA config
+lora_r: 64
+lora_alpha: 16
+lora_dropout: 0.05
+
+# Schedule
+cosine_lr: true
+warmup_steps: 50
+unfreeze_layer4: true
+use_cross_attention: false
+
+output_dir: ./runs/s2_vqa

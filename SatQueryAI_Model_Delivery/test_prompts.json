@@ -1,0 +1,117 @@
+{
+  "project": "SatQueryAI",
+  "version": "Stage 4 (GeoChat-7B LoRA + BiTemporalChangeModule)",
+  "description": "Curated test scenes and questions for validating change detection, classification, and invariance reasoning.",
+  "benchmark_samples": [
+    {
+      "scene_id": "test_sceneA",
+      "category": "Urban Residential Development",
+      "description": "High-density residential zone with significant building construction.",
+      "image_t1": "demo_samples/test_sceneA_before.png",
+      "image_t2": "demo_samples/test_sceneA_after.png",
+      "test_prompts": [
+        {
+          "question": "Have the areas of buildings changed?",
+          "expected_answer": "yes",
+          "evaluation_type": "binary_change"
+        },
+        {
+          "question": "Have the areas of water changed?",
+          "expected_answer": "no",
+          "evaluation_type": "class_invariance_negative_control"
+        },
+        {
+          "question": "Have the areas of playground changed?",
+          "expected_answer": "no",
+          "evaluation_type": "class_invariance_negative_control"
+        }
+      ]
+    },
+    {
+      "scene_id": "test_sceneB",
+      "category": "Commercial & Industrial Infrastructure",
+      "description": "Large industrial / commercial facility additions replacing open land.",
+      "image_t1": "demo_samples/test_sceneB_before.png",
+      "image_t2": "demo_samples/test_sceneB_after.png",
+      "test_prompts": [
+        {
+          "question": "Are there changes in the areas of buildings?",
+          "expected_answer": "yes",
+          "evaluation_type": "binary_change"
+        },
+        {
+          "question": "Has there been any changes in the area of low vegetation?",
+          "expected_answer": "yes",
+          "evaluation_type": "semantic_change"
+        },
+        {
+          "question": "Have the areas of water decreased?",
+          "expected_answer": "no",
+          "evaluation_type": "class_invariance_negative_control"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene1",
+      "category": "Dense Urban Construction",
+      "description": "Massive building construction project across multiple parcels.",
+      "image_t1": "demo_samples/scene1_before.png",
+      "image_t2": "demo_samples/scene1_after.png",
+      "test_prompts": [
+        {
+          "question": "What type of change is the largest in the post-change image?",
+          "expected_answer": "buildings",
+          "evaluation_type": "semantic_transition_classification"
+        },
+        {
+          "question": "Have the areas of water increased?",
+          "expected_answer": "no",
+          "evaluation_type": "class_invariance_negative_control"
+        },
+        {
+          "question": "Did the area of tree change?",
+          "expected_answer": "yes",
+          "evaluation_type": "binary_change"
+        }
+      ]
+    },
+    {
+      "scene_id": "test_sceneC",
+      "category": "Ground & Earthwork Disturbance",
+      "description": "Tree removal and soil/surface alteration for upcoming works.",
+      "image_t1": "demo_samples/test_sceneC_before.png",
+      "image_t2": "demo_samples/test_sceneC_after.png",
+      "test_prompts": [
+        {
+          "question": "Did the area of tree change?",
+          "expected_answer": "yes",
+          "evaluation_type": "binary_change"
+        },
+        {
+          "question": "Are there changes in the areas of water?",
+          "expected_answer": "no",
+          "evaluation_type": "class_invariance_negative_control"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene2",
+      "category": "Agricultural Conversion",
+      "description": "Vegetated agricultural parcel converted to infrastructure and roads.",
+      "image_t1": "demo_samples/scene2_before.png",
+      "image_t2": "demo_samples/scene2_after.png",
+      "test_prompts": [
+        {
+          "question": "Have the areas of low vegetation changed?",
+          "expected_answer": "yes",
+          "evaluation_type": "binary_change"
+        },
+        {
+          "question": "Have the areas of water changed?",
+          "expected_answer": "no",
+          "evaluation_type": "class_invariance_negative_control"
+        }
+      ]
+    }
+  ]
+}

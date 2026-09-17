@@ -1,0 +1,41 @@
+{
+  "example_id": "example_08",
+  "title": "Agricultural Transportation Route",
+  "biome": "Arable land",
+  "query": "Are paved roads or transport rights-of-way present?",
+  "inputs": [
+    {
+      "file": "input_1_S2A_MSIL2A_20170701T093031_N9999_R136_T35VPK_81_12_rgb.tif",
+      "size_bytes": 43526,
+      "exists": true,
+      "crs": "None",
+      "count": 3,
+      "width": 120,
+      "height": 120,
+      "res": [
+        1.0,
+        1.0
+      ],
+      "dtypes": [
+        "uint8",
+        "uint8",
+        "uint8"
+      ],
+      "bounds": [
+        0.0,
+        0.0,
+        120.0,
+        120.0
+      ],
+      "role": "Sentinel-2 True Color RGB (Road Network)"
+    }
+  ],
+  "previews": [
+    "preview_1_S2A_MSIL2A_20170701T093031_N9999_R136_T35VPK_81_12_B04.png"
+  ],
+  "visual_evidence": null,
+  "confidence": 0.932,
+  "latency_ms": 4.0,
+  "output_text": "**Visual Question Answering (Negative Road Localization)**: No major paved highways or engineered transport corridors are observed in this tile. The acquisition covers a continuous natural **Coniferous forest** canopy with uninterrupted ecological coverage.",
+  "regions_detected": 0
+}
